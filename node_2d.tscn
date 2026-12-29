@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://c5gcv4rrpgmdd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
+size = Vector2(59, 735)
 
 [node name="Node2D" type="Node2D" unique_id=29258853]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1584942215]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1587884797]
+position = Vector2(-30, 357.5)
 shape = SubResource("RectangleShape2D_y32ns")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=269576850]
+position = Vector2(730, 352)
+shape = SubResource("RectangleShape2D_y32ns")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1331805924]
+position = Vector2(338.00003, -30.00003)
+rotation = 1.5710328
+shape = SubResource("RectangleShape2D_y32ns")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=29918406]
+position = Vector2(342.00003, 730)
+rotation = 1.5710328
+shape = SubResource("RectangleShape2D_y32ns")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244874719]
