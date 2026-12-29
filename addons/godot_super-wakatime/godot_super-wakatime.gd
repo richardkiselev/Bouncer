@@ -227,8 +227,7 @@ func send_heartbeat(filepath: String, catagory: String, line_num: int, cursor_po
 			request_api_key()
 			key_get_tries += 1
 		else:
-			Utils.plugin_print("If this keep occuring, please create a file: ~/.wakatime.cfg\n
-				initialize it with:\n[settings]\napi_key={your_key}")
+			Utils.plugin_print("If this keeps occurring, create ~/.wakatime.cfg with:\n[settings]\napi_key={your_key}")
 		return
 		
 	# Append all informations as Wakatime CLI arguments
@@ -290,11 +289,11 @@ func update_today_time(cli_location) -> void:
 	
 	# Convert it and combine different categories into
 	if exit_code == 0:
-		current_time = output[0]
+		current_time = output[0] if output.size() > 0 else "Wakatime"
 	else:
 		current_time = "Wakatime"
 	#print(current_time)
-	call_deferred("_update_panel_label", current_time, output[0])
+	call_deferred("_update_panel_label", current_time, current_time)
 	
 func _update_panel_label(label: String, content: String):
 	"""Update bottom panel name that shows time"""
@@ -338,7 +337,7 @@ func download_wakatime() -> void:
 	
 	# Try downloading wakatime
 	var http = HTTPRequest.new()
-	http.download_file = ZIP_PATH
+	http.download_file = ProjectSettings.globalize_path(ZIP_PATH)
 	http.connect("request_completed", Callable(self, "_wakatime_download_completed"))
 	add_child(http)
 	
@@ -363,22 +362,34 @@ func extract_files(source: String, destination: String) -> void:
 
 	# https://docs.godotengine.org/en/stable/classes/class_zipreader.html
 	var reader = ZIPReader.new()
-	reader.open(source)
+	var source_path = ProjectSettings.globalize_path(source)
+	var error = reader.open(source_path)
+	if error != OK:
+		Utils.plugin_print_err("Failed to open Wakatime archive (Error: %s)" % error)
+		_disable_plugin()
+		return
 
+	DirAccess.make_dir_recursive_absolute(destination)
 	var root_dir = DirAccess.open(destination)
+	if root_dir == null:
+		Utils.plugin_print_err("Failed to create Wakatime directory: %s" % destination)
+		_disable_plugin()
+		return
 
 	Utils.plugin_print("Extracting Wakatime...")
 
 	var files = reader.get_files()
 	for file_path in files:
 		if file_path.ends_with("/"):
-			root_dir.make_dir_recursive(file_path)
+			DirAccess.make_dir_recursive_absolute(destination.path_join(file_path))
 			continue
 
-		root_dir.make_dir_recursive(root_dir.get_current_dir().path_join(file_path).get_base_dir())
-		var file = FileAccess.open(root_dir.get_current_dir().path_join(file_path), FileAccess.WRITE)
+		var output_path = destination.path_join(file_path)
+		DirAccess.make_dir_recursive_absolute(output_path.get_base_dir())
+		var file = FileAccess.open(output_path, FileAccess.WRITE)
 		var buffer = reader.read_file(file_path)
 		file.store_buffer(buffer)
+		file.close()
 
 
 	if system_platform == "linux" or system_platform == "darwin":
@@ -413,9 +424,15 @@ func delete_file(path: String) -> void:
 func get_api_key():
 	"""Get wakatime api key"""
 	var result = []
+	if not Utils.wakatime_cli_exists(get_waka_cli()):
+		return null
+
 	# Handle errors while getting the key
 	var err = OS.execute(get_waka_cli(), ["--config-read", "api_key"], result)
 	if err == -1:
+		return null
+
+	if result.is_empty():
 		return null
 		
 	# Trim API key from whitespaces and return it

@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://c5gcv4rrpgmdd"]
 
+[ext_resource type="Texture2D" uid="uid://bc08iaomy8g0d" path="res://Red Square.png" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://disfgo6dj4tb5" path="res://Blue Square.png" id="2_epypp"]
+[ext_resource type="Script" uid="uid://d3k2d2mnjtmpf" path="res://blue_square.gd" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://b64c5s10lr2fp" path="res://red_square.gd" id="3_square"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
-size = Vector2(59, 735)
+size = Vector2(60.5, 815.5061)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_square"]
+size = Vector2(150, 150)
 
 [node name="Node2D" type="Node2D" unique_id=29258853]
 
@@ -12,7 +20,7 @@ position = Vector2(-30, 357.5)
 shape = SubResource("RectangleShape2D_y32ns")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=269576850]
-position = Vector2(730, 352)
+position = Vector2(730.75, 352)
 shape = SubResource("RectangleShape2D_y32ns")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1331805924]
@@ -21,8 +29,40 @@ rotation = 1.5710328
 shape = SubResource("RectangleShape2D_y32ns")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=29918406]
-position = Vector2(342.00003, 730)
+position = Vector2(382.2531, 730.0095)
 rotation = 1.5710328
 shape = SubResource("RectangleShape2D_y32ns")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244874719]
+[node name="ANGRY Square" type="CharacterBody2D" parent="." unique_id=1244874719]
+position = Vector2(96, 96)
+script = ExtResource("3_square")
+
+[node name="Sprite2D" type="Sprite2D" parent="ANGRY Square" unique_id=1244874720]
+texture = ExtResource("1_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ANGRY Square" unique_id=1244874721]
+shape = SubResource("RectangleShape2D_square")
+
+[node name="HPBar" type="ProgressBar" parent="ANGRY Square" unique_id=1244874722]
+offset_left = -75.0
+offset_top = -105.0
+offset_right = 75.0
+offset_bottom = -85.0
+value = 100.0
+
+[node name="Aura Square" type="CharacterBody2D" parent="." unique_id=1423263482]
+position = Vector2(616, 602)
+script = ExtResource("3_0hol4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Aura Square" unique_id=1423263483]
+texture = ExtResource("2_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aura Square" unique_id=1423263484]
+shape = SubResource("RectangleShape2D_square")
+
+[node name="HPBar" type="ProgressBar" parent="Aura Square" unique_id=1423263485]
+offset_left = -75.0
+offset_top = -105.0
+offset_right = 75.0
+offset_bottom = -85.0
+value = 100.0
