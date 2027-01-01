@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export_file("*.mp3", "*.ogg", "*.wav") var win_theme_path := ""
 const MAX_HP := 100.0
 var SPEED := 220.0
 var HIT_COOLDOWN := 0.5
@@ -32,7 +33,7 @@ func _ready() -> void:
 	ho_ho_ho = AudioStreamPlayer.new()
 	ho_ho_ho.stream = preload("res://hohoho.mp3")
 	add_child(ho_ho_ho)
-
+	
 	santa_timer = Timer.new()
 	santa_timer.wait_time = 5.0
 	santa_timer.one_shot = false
@@ -61,13 +62,13 @@ func _physics_process(delta: float) -> void:
 			collider.handle_impact(self)
 
 
-func take_damage(amount: float, source_id: int) -> void:
+func take_damage(amount: float, source_id: int, ignore_cooldown := false) -> void:
 	if hp <= 0.0:
 		return
 
 	var now := Time.get_ticks_msec() / 1000.0
 	var last_hit := float(last_hit_times.get(source_id, -HIT_COOLDOWN))
-	if now - last_hit < HIT_COOLDOWN:
+	if not ignore_cooldown and now - last_hit < HIT_COOLDOWN:
 		return
 	last_hit_times[source_id] = now
 
@@ -75,6 +76,7 @@ func take_damage(amount: float, source_id: int) -> void:
 	hp_bar.value = hp
 
 	if hp <= 0.0:
+		preload("res://death_sound_player.gd").play()
 		queue_free()
 
 
@@ -85,6 +87,10 @@ func _on_santa_timer_timeout() -> void:
 
 
 func throw_present() -> void:
+	var battle_scene := get_parent()
+	if battle_scene != null and battle_scene.get("battle_intro_active") == true:
+		return
+
 	var candidates: Array[CharacterBody2D] = []
 	for sibling in get_parent().get_children():
 		if sibling is CharacterBody2D and sibling != self and sibling.is_inside_tree():

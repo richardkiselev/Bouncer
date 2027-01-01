@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b3m2g7gfkqhjj"]
+
+[ext_resource type="Script" uid="uid://cc8mhuij10ctw" path="res://selection_menu.gd" id="1_selection"]
+
+[node name="SelectionMenu" type="Control" unique_id=1633455357]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 337.0
+offset_top = 337.0
+offset_right = 337.0
+offset_bottom = 337.0
+script = ExtResource("1_selection")
+
+[node name="Background" type="ColorRect" parent="." unique_id=790232705]
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.12, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2131590270]
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1364226381]
+custom_minimum_size = Vector2(500, 600)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1376494180]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=601295112]
+layout_mode = 2
+text = "Select Squares to Fight"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1234881304]
+custom_minimum_size = Vector2(450, 450)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/ScrollContainer" unique_id=1081877347]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2105733749]
+layout_mode = 2
+text = "Select at least 2 squares."
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=271149947]
+layout_mode = 2
+disabled = true
+text = "Start Fight"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

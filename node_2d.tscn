@@ -1,17 +1,29 @@
 [gd_scene format=3 uid="uid://c5gcv4rrpgmdd"]
 
+[ext_resource type="Script" uid="uid://cc4aoq3koceix" path="res://fight_scene.gd" id="0_fight_scene"]
 [ext_resource type="Texture2D" uid="uid://bc08iaomy8g0d" path="res://Red Square.png" id="1_0e48y"]
-[ext_resource type="Texture2D" uid="uid://disfgo6dj4tb5" path="res://Blue Square.png" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://fj0m3fdu4keq" path="res://squarebattle.png" id="2_ir8iy"]
 [ext_resource type="Script" uid="uid://d3k2d2mnjtmpf" path="res://blue_square.gd" id="3_0hol4"]
 [ext_resource type="Script" uid="uid://b64c5s10lr2fp" path="res://red_square.gd" id="3_square"]
+[ext_resource type="Script" uid="uid://c8ruird7xcy11" path="res://default_square.gd" id="4_default"]
+[ext_resource type="Texture2D" uid="uid://vrjhc7bdoubh" path="res://santa.png" id="5_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://vfotw3ydnljf" path="res://baby.png" id="7_4d7sh"]
+[ext_resource type="Script" uid="uid://dfh0c01x8qfyb" path="res://aura_square.gd" id="7_rj586"]
+[ext_resource type="Texture2D" uid="uid://snw4qdy1avk0" path="res://aura.png" id="8_4d7sh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
-size = Vector2(60.5, 815.5061)
+size = Vector2(63.5, 815.5061)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_square"]
-size = Vector2(150, 150)
+size = Vector2(105, 105)
 
 [node name="Node2D" type="Node2D" unique_id=29258853]
+script = ExtResource("0_fight_scene")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=1694790261]
+position = Vector2(353.00003, 29)
+scale = Vector2(0.49038467, 0.49038464)
+texture = ExtResource("2_ir8iy")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1584942215]
 
@@ -20,7 +32,7 @@ position = Vector2(-30, 357.5)
 shape = SubResource("RectangleShape2D_y32ns")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=269576850]
-position = Vector2(730.75, 352)
+position = Vector2(732.25, 352)
 shape = SubResource("RectangleShape2D_y32ns")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1331805924]
@@ -36,8 +48,10 @@ shape = SubResource("RectangleShape2D_y32ns")
 [node name="ANGRY Square" type="CharacterBody2D" parent="." unique_id=1244874719]
 position = Vector2(96, 96)
 script = ExtResource("3_square")
+win_theme_path = "uid://cam3h0c0yfj1u"
 
 [node name="Sprite2D" type="Sprite2D" parent="ANGRY Square" unique_id=1244874720]
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_0e48y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ANGRY Square" unique_id=1244874721]
@@ -50,17 +64,57 @@ offset_right = 75.0
 offset_bottom = -85.0
 value = 100.0
 
-[node name="Aura Square" type="CharacterBody2D" parent="." unique_id=1423263482]
+[node name="Santa Square" type="CharacterBody2D" parent="." unique_id=1423263482]
 position = Vector2(616, 602)
 script = ExtResource("3_0hol4")
+win_theme_path = "uid://cyg03v4bsynkb"
 
-[node name="Sprite2D" type="Sprite2D" parent="Aura Square" unique_id=1423263483]
-texture = ExtResource("2_epypp")
+[node name="Sprite2D" type="Sprite2D" parent="Santa Square" unique_id=1423263483]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_4d7sh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Aura Square" unique_id=1423263484]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Santa Square" unique_id=1423263484]
 shape = SubResource("RectangleShape2D_square")
 
-[node name="HPBar" type="ProgressBar" parent="Aura Square" unique_id=1423263485]
+[node name="HPBar" type="ProgressBar" parent="Santa Square" unique_id=1423263485]
+offset_left = -75.0
+offset_top = -105.0
+offset_right = 75.0
+offset_bottom = -85.0
+value = 100.0
+
+[node name="Baby Square" type="CharacterBody2D" parent="." unique_id=1423263486]
+position = Vector2(350, 350)
+script = ExtResource("4_default")
+win_theme_path = "uid://csoswmtk335yr"
+
+[node name="Sprite2D" type="Sprite2D" parent="Baby Square" unique_id=1423263487]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_4d7sh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Baby Square" unique_id=1423263488]
+shape = SubResource("RectangleShape2D_square")
+
+[node name="HPBar" type="ProgressBar" parent="Baby Square" unique_id=1423263489]
+offset_left = -75.0
+offset_top = -105.0
+offset_right = 75.0
+offset_bottom = -85.0
+value = 100.0
+
+[node name="Aura Square" type="CharacterBody2D" parent="." unique_id=375746555]
+position = Vector2(599, 120)
+script = ExtResource("7_rj586")
+win_theme_path = "uid://bo4kfsl0bbtpv"
+
+[node name="Sprite2D" type="Sprite2D" parent="Aura Square" unique_id=287777174]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_4d7sh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aura Square" unique_id=452190217]
+shape = SubResource("RectangleShape2D_square")
+
+[node name="HPBar" type="ProgressBar" parent="Aura Square" unique_id=496829571]
 offset_left = -75.0
 offset_top = -105.0
 offset_right = 75.0

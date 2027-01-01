@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export_file("*.mp3", "*.ogg", "*.wav") var win_theme_path := ""
 var MAX_HP := 100.0
 var DAMAGE := 10.0
 var SPEED := 220.0
@@ -20,7 +21,7 @@ func _ready() -> void:
 	hp_bar.max_value = MAX_HP
 	hp_bar.value = hp
 	hp_bar.show_percentage = false
-
+	
 	var background := StyleBoxFlat.new()
 	background.bg_color = Color(0.15, 0.15, 0.15, 1.0)
 	hp_bar.add_theme_stylebox_override("background", background)
@@ -67,15 +68,16 @@ func handle_impact(target: CharacterBody2D) -> void:
 
 	if punch_sound != null:
 		punch_sound.play()
-	target.take_damage(DAMAGE, get_instance_id())
+	if target.has_method("take_damage"):
+		target.take_damage(DAMAGE, get_instance_id())
 
-func take_damage(amount: float, source_id: int) -> void:
+func take_damage(amount: float, source_id: int, ignore_cooldown := false) -> void:
 	if hp <= 0.0:
 		return
 
 	var now := Time.get_ticks_msec() / 1000.0
 	var last_hit := float(last_hit_times.get(source_id, -HIT_COOLDOWN))
-	if now - last_hit < HIT_COOLDOWN:
+	if not ignore_cooldown and now - last_hit < HIT_COOLDOWN:
 		return
 	last_hit_times[source_id] = now
 
@@ -86,6 +88,7 @@ func take_damage(amount: float, source_id: int) -> void:
 		enter_angry_mode()
 
 	if hp <= 0.0:
+		preload("res://death_sound_player.gd").play()
 		queue_free()
 
 

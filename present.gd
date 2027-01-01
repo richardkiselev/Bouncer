@@ -1,10 +1,13 @@
 extends Area2D
 
-const SPEED := 420.0
-const DAMAGE := 10.0
+const BASE_SPEED := 420.0
+const SPEED_ACCELERATION := 40.0
+const BASE_DAMAGE := 20.0
+const DAMAGE_PER_SECOND := 2.0
 
 var target: CharacterBody2D
 var flight_direction := Vector2.ZERO
+var flight_time := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -24,7 +27,9 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 
-	global_position += flight_direction * SPEED * delta
+	flight_time += delta
+	var current_speed := BASE_SPEED + SPEED_ACCELERATION * flight_time
+	global_position += flight_direction * current_speed * delta
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -32,5 +37,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	if body.has_method("take_damage"):
-		body.take_damage(DAMAGE, get_instance_id())
+		var current_damage := BASE_DAMAGE + DAMAGE_PER_SECOND * flight_time
+		body.take_damage(current_damage, get_instance_id())
 	queue_free()
